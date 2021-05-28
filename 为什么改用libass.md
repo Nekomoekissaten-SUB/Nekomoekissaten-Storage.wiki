@@ -1,0 +1,5 @@
+我认为字幕制作的基本是要能达成`制作 - 压制 - 播放`三个部分渲染效果的一致，长久以来的「xy-VSFilter 体系（Aegisub 的 xy-VSFilter - [xy-VSFilter](https://github.com/HomeOfVapourSynthEvolution/xy-VSFilter) - [xySubFilter](https://github.com/pinterf/xy-VSFilter)）」确实能较好地实现，虽然某种程度上牺牲了非 Windows 平台用户的体验（如某些标签、字体错误渲染的「负负得正」）。同时 Aegisub 年久失修以及编译繁杂、libass 在 2017 年的 0.14.0 之后一直没有新的 release、同样基于 libass 的 Aegisub 和 Vapoursynth 的 Subtext 会得出不同的渲染效果，我难以达成简便统一的 libass 三端体验。期间我对 mpv 的尝试认识到了它优良的播放环境。
+
+得益于 Aegisub wangqr fork 解决了不少 r8942 以来的 bug 提高了我的字幕制作体验，对编译流程的梳理和使用动态链接库让更新 libass 滤镜变得便捷。libass 0.15.0 的发布让我对繁杂的 libass 环境有了信心，但此时的 libass 仍会因为系统字体库的庞大而占用大量的时间加载字体，Apache553 的「[按需加载字体](https://github.com/libass/libass/pull/477)」解决了这个问题。同时 Masaiki（菜姬）把 AssRender 移植到了 Vapoursynth，在他的帮助下我对「[新的 libass 体系](#可以正确渲染的推荐环境配置)」不断进行测试，终于确信了可以在维持「xy-VSFilter 体系」体验的同时简便地转移到 libass。
+
+虽然 libass 还有一些问题，但体验与 VSFilter 系相比已经好了不少，在将来也会在一些 VSFilter 系没有错误的渲染效果上向其靠拢，同时 mpv 也可以模拟以配合 VSFilter 系的积重难返。
