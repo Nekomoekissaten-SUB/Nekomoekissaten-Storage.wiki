@@ -33,7 +33,7 @@
     - 处理：以 xy-VSFilter / libass 0.15.1+ 效果为准
 
 6. 缺失字体或字符时的字体 Fallback
-    - 以简体中文 Windows 10 为例，VSFilter Fallback 到中易宋体，libass Fallback 到微软雅黑（？）
+    - 以简体中文 Windows 10 为例，VSFilter Fallback 到中易宋体，libass Fallback 到微软雅黑，依据系统语言的不同会 Fallback 到不同的默认字体
     - 处理：制作时应避免出现字符尤其是特殊字符的缺失，同时希望观看者无论何时都推荐安装或挂载 ASS 中使用的所有相应版本的字体
 
 7. ASS 中颜色的色彩空间
