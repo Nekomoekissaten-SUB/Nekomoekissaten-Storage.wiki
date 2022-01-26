@@ -43,3 +43,7 @@
 8. 观看 PAR 不为 1:1 的视频时的字幕渲染
     - VSFilter 系滤镜、 `More - Renderer layout options - Use Original Video Size` 的 xySubFilter、`sub-ass-vsfilter-aspect-compat=yes` 的 mpv、Aegisub 处理字幕时会先按原始视频渲染再按指定的 DAR 拉伸
     - 处理：为避免渲染效果问题，不会基于 PAR 不为 1:1 的视频制作字幕，也不建议用 PAR 不为 1:1 的视频观看本库字幕
+
+9. 句末全宽空格
+    - VSFilter 系滤镜会忽略该空格，libass 会正常渲染
+    - 处理：以 libass 为准
